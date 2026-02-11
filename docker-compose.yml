@@ -1,0 +1,23 @@
+version: '3.8'
+services:
+  # RabbitMQ para a fila de ordens
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"   # Porta de dados
+      - "15672:15672" # Painel de controle (Acesse no navegador)
+
+  # Shard 0 (Usuários ID final 0)
+  redis-shard-0:
+    image: redis:alpine
+    ports: ["6379:6379"]
+
+  # Shard 1 (Usuários ID final 1)
+  redis-shard-1:
+    image: redis:alpine
+    ports: ["6380:6379"]
+
+  # Shard 2 (Usuários ID final 2)
+  redis-shard-2:
+    image: redis:alpine
+    ports: ["6381:6379"]
